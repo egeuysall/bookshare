@@ -1,0 +1,17 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "bookshare",
+  "main": "worker.ts",
+  "compatibility_date": "2026-11-11",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "assets": { "directory": ".open-next/assets", "binding": "ASSETS" },
+  "services": [{ "binding": "WORKER_SELF_REFERENCE", "service": "bookshare" }],
+  "r2_buckets": [{ "binding": "PHOTOS", "bucket_name": "bookshare-photos" }],
+  "ratelimits": [
+    { "name": "IP_LIMITER", "namespace_id": "7301", "simple": { "limit": 600, "period": 60 } },
+    { "name": "UPLOAD_LIMITER", "namespace_id": "7302", "simple": { "limit": 30, "period": 60 } }
+  ],
+  "observability": { "enabled": true },
+  // Cloudflare creates the DNS record for a custom domain on deploy.
+  "routes": [{ "pattern": "bookshare.egeuysal.com", "custom_domain": true }]
+}

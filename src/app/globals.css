@@ -1,0 +1,185 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-badge: var(--badge);
+  --color-star: var(--star);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-surface: var(--surface);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --font-sans: 'Switzer', ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-poppins);
+  --font-mono: var(--font-jetbrains);
+
+  /* Type scale: 12 14 16 20 24 32 48 64, one line height per size. */
+  --text-xs: 0.75rem;
+  --text-xs--line-height: 1rem;
+  --text-sm: 0.875rem;
+  --text-sm--line-height: 1.25rem;
+  --text-base: 1rem;
+  --text-base--line-height: 1.5rem;
+  --text-lg: 1.25rem;
+  --text-lg--line-height: 1.75rem;
+  --text-xl: 1.25rem;
+  --text-xl--line-height: 1.75rem;
+  --text-2xl: 1.5rem;
+  --text-2xl--line-height: 2rem;
+  --text-3xl: 2rem;
+  --text-3xl--line-height: 2.5rem;
+  --text-3xl--letter-spacing: -0.01em;
+  --text-4xl: 2rem;
+  --text-4xl--line-height: 2.5rem;
+  --text-4xl--letter-spacing: -0.01em;
+  --text-5xl: 3rem;
+  --text-5xl--line-height: 3.25rem;
+  --text-5xl--letter-spacing: -0.02em;
+  --text-6xl: 4rem;
+  --text-6xl--line-height: 4.25rem;
+  --text-6xl--letter-spacing: -0.02em;
+
+  --font-weight-bold: 600;
+  --font-weight-semibold: 500;
+
+  /* kaibo's tight corners for controls and cards; shelves are the one larger radius. */
+  --radius-sm: 4px;
+  --radius-md: 4px;
+  --radius-lg: 6px;
+  --radius-xl: 8px;
+  --radius-2xl: 16px;
+  --radius-3xl: 16px;
+  --radius-4xl: 16px;
+
+  --default-transition-duration: 150ms;
+  --default-transition-timing-function: ease-out;
+}
+
+/* kaibo's light palette: white, near-black, neutral grays, hairlines, no accent hue. */
+:root {
+  color-scheme: light;
+  --background: #ffffff;
+  --foreground: #171717;
+  --card: #ffffff;
+  --card-foreground: #171717;
+  --popover: #ffffff;
+  --popover-foreground: #171717;
+  --primary: #171717;
+  --primary-foreground: #ffffff;
+  --secondary: #f5f5f5;
+  --secondary-foreground: #171717;
+  --muted: #f5f5f5;
+  --muted-foreground: #525252;
+  --accent: #f5f5f5;
+  --accent-foreground: #171717;
+  --destructive: #b91c1c;
+  --badge: #d70015;
+  --star: #d97706;
+  --success: #166534;
+  --warning: #854d0e;
+  --surface: #fafafa;
+  --border: #e5e5e5;
+  --input: #d4d4d4;
+  --ring: #a3a3a3;
+  --radius: 6px;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    @apply font-sans;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-poppins);
+  }
+  body {
+    @apply bg-background text-foreground text-base antialiased;
+    text-transform: lowercase;
+  }
+  /* Typed text, addresses and codes keep their real case. */
+  input,
+  textarea,
+  address,
+  code,
+  .font-mono,
+  [data-keep-case] {
+    text-transform: none;
+  }
+  input::placeholder,
+  textarea::placeholder {
+    text-transform: lowercase;
+  }
+  /* Browsers reset case on buttons; kaibo's lowercase applies to them too. */
+  button,
+  select {
+    text-transform: inherit;
+  }
+  ::selection {
+    background: var(--foreground);
+    color: var(--background);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media print {
+  [data-print-hidden] {
+    display: none !important;
+  }
+}
+
+/* Colored cover shelves for the discovery pages. White text on each is AA. */
+@utility shelf-plum {
+  background-image: linear-gradient(135deg, #8a2159, #70390f);
+}
+@utility shelf-ocean {
+  background-image: linear-gradient(135deg, #1e4e8c, #0f6466);
+}
+@utility shelf-forest {
+  background-image: linear-gradient(135deg, #14532d, #4d5b12);
+}
+@utility shelf-ink {
+  background-image: linear-gradient(135deg, #312e81, #6b2178);
+}
+@utility shelf-ember {
+  background-image: linear-gradient(135deg, #7f1d1d, #92400e);
+}
+
+/* A book sits on the shelf: the shadow follows the cover, not an empty 2:3 box. */
+@utility book-shadow {
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.16), 0 8px 16px -8px rgb(0 0 0 / 0.32);
+}
